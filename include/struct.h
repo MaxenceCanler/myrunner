@@ -16,12 +16,22 @@
 
 typedef struct map_s {
     char **tab;
+    int elements;
+    int **location;
+    int len;
+    int width;
     int position_x;
     int position_y;
     sfClock *clock;
     sfTime time;
     float seconds;
 } map_t;
+
+typedef struct element_s {
+    sfSprite *element_s;
+    sfTexture *element_t;
+    sfVector2f position;
+} element_t;
 
 typedef struct char_c {
     sfTexture *t[24];

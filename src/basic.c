@@ -7,7 +7,7 @@
 
 #include "../include/main.h"
 
-void create_window(char *map)
+void create_window(const char *map)
 {
     data_t d;
     char_t c;
@@ -23,6 +23,7 @@ void create_window(char *map)
         map_loop(&d, &d.m, &c);
         background_loop(&d, &b.b3);
         background_loop(&d, &b.b2);
+        background_loop(&d, &b.b1);
         char_loop(&d, &c);
     }
 }

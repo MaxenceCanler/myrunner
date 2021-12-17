@@ -14,12 +14,14 @@ int main(int ac, char const **av)
     if (ac == 2 && av[1][0] == '-' && av[1][1] == 'h') {
         help_option();
         return 0;
-    }
-    my_hunter(av[1]);
+    } else if (ac == 2)
+        my_hunter(av[1]);
+    else
+        my_printf("Please insert a map or a flag.\n");
     return 0;
 }
 
-void my_hunter(char *map)
+void my_hunter(const char *map)
 {
     create_window(map);
 }

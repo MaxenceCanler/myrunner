@@ -9,7 +9,7 @@
 
 void fill_char_t(char_c *c, int frame, char *file2)
 {
-    char *file = malloc(100);
+    char *file = malloc(50);
 
     for (int i = 0; i < frame; i++) {
         my_strcpy(file, "asset/c/");

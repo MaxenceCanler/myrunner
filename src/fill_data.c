@@ -34,20 +34,32 @@ void fill_general(data_t *d)
     d->music = sfMusic_createFromFile("asset/music.ogg");
 }
 
-void fill_map(map_t *m, char *map)
+void fill_map(map_t *m, const char *map)
 {
     m->tab = read_file(map);
     m->position_x = 2;
     m->position_y = 2;
     m->clock = sfClock_create();
+    m->len = 17;
+    m->width = calc_width(m->tab);
+    m->elements = find_element(m);
+    //m->location = fill_location(m);
 }
 
-void fill_data(data_t *d, background_c *b, char_t *c, char *map)
+int calc_width(char **tab)
+{
+    int i = 0;
+
+    for (i = 0; tab[0][i] != '\n'; i++);
+    return i;
+}
+
+void fill_data(data_t *d, background_c *b, char_t *c, const char *map)
 {
     fill_char(c);
     fill_general(d);
     fill_background(&b->b1, "asset/b/1.png", 4);
-    fill_background(&b->b2, "asset/b/2.png", 2);
-    fill_background(&b->b3, "asset/b/3.png", 1);
+    fill_background(&b->b2, "asset/b/2a.png", 2);
+    fill_background(&b->b3, "asset/b/3a.png", 1);
     fill_map(&d->m, map);
 }

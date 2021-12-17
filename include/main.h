@@ -26,7 +26,7 @@
 
     #include "my.h"
 
-void create_window(char *map);
+void create_window(const char *map);
 
 void char_loop(data_t *d, char_t *c);
 
@@ -36,7 +36,7 @@ void fill_background(background_t *b, char *file, int speed);
 
 void fill_general(data_t *d);
 
-void fill_data(data_t *d, background_c *b, char_t *c, char *map);
+void fill_data(data_t *d, background_c *b, char_t *c, const char *map);
 
 void analyse_events(sfEvent e, data_t *d, char_t *c);
 
@@ -44,7 +44,7 @@ void walk_char(data_t *d, char_t *c);
 
 void set_texture_char_1(char_t *c, int i);
 
-void my_hunter(char *map);
+void my_hunter(const char *map);
 
 void help_option(void);
 
@@ -88,8 +88,16 @@ int fill_len_l(const char *file);
 
 char **malloc_tab(char **tab, int *len);
 
-void fill_map(map_t *m, char *map);
+void fill_map(map_t *m, const char *map);
 
 void map_loop(data_t *d, map_t *m, char_t *c);
+
+int find_element(map_t *m);
+
+int find_element(map_t *m);
+
+int calc_width(char **tab);
+
+int **fill_location(map_t *m);
 
 #endif

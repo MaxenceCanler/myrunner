@@ -17,7 +17,7 @@ char **read_file(const char *file)
     value[0] = 0;
     value[1] = 0;
     value[2] = 0;
-    len[0] = 8;
+    len[0] = 17;
     len[1] = fill_len_l(file);
     tab = malloc_tab(tab, len);
     tab = fill_tab(tab, len, file);
