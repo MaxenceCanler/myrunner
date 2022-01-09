@@ -7,7 +7,7 @@
 
 #include "../include/main.h"
 
-void moove_background(data_t *d, background_t *b, int speed)
+void moove_background(background_t *b, int speed)
 {
     b->position1.x -= speed;
     b->position2.x -= speed;

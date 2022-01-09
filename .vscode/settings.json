@@ -1,0 +1,8 @@
+{
+    "files.associations": {
+        "unistd.h": "c",
+        "my.h": "c",
+        "main.h": "c",
+        "random": "c"
+    }
+}

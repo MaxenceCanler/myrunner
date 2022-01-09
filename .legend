@@ -1,0 +1,11 @@
+Rules
+    Map must have 17 lines and only 17
+    Use only spaces or number between 0 and 2
+    To win the game you must indicate in the map
+    One char in the map represents 64 p * 64 p on the screen
+
+
+Numbers
+    0: Victory
+    1: Solid Ground
+    2: Spike

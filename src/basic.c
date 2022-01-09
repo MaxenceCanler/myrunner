@@ -13,52 +13,39 @@ void create_window(const char *map)
     char_t c;
     background_c b;
 
+    d.state = 1;
+    d.me.s = 1;
     fill_data(&d, &b, &c, map);
+    sfMusic_setVolume(d.music, 10.0);
     sfRenderWindow_setFramerateLimit(d.window, 60);
     sfMusic_play(d.music);
     while (sfRenderWindow_isOpen(d.window)) {
-        sfMusic_setLoop(d.music, sfTrue);
-        analyse_events(d.event, &d, &c);
-        sfRenderWindow_clear(d.window, sfBlack);
-        map_loop(&d, &d.m, &c);
-        background_loop(&d, &b.b3);
-        background_loop(&d, &b.b2);
-        background_loop(&d, &b.b1);
-        char_loop(&d, &c);
+        (d.state == 0) ? in_game(&d, &b, &c) : 0;
+        (d.state == 1) ? menu(&d, &c, &b) : 0;
+        (d.state == 2) ? restart(&d, &c, map) : 0;
+        (d.state == 3) ? resume(&d, &c) : 0;
     }
 }
 
-void background_loop(data_t *d, background_t *b)
+void in_game(data_t *d, background_c *b, char_t *c)
 {
-    b->time = sfClock_getElapsedTime(b->clock);
-    b->seconds = b->time.microseconds / 1000000.0;
-    sfRenderWindow_drawSprite(d->window, b->bgrnd_s, NULL);
-    sfRenderWindow_drawSprite(d->window, b->bgrnd_s2, NULL);
-    if (b->seconds > 0.01) {
-        sfRenderWindow_drawSprite(d->window, b->bgrnd_s, NULL);
-        moove_background(d, b, b->speed);
-        sfClock_restart(b->clock);
-    }
+    sfMusic_setLoop(d->music, sfTrue);
+    analyse_events(d->event, d, c, 1);
+    sfRenderWindow_clear(d->window, sfBlack);
+    game_loop(d, b, c);
 }
 
-void char_loop(data_t *d, char_t *c)
+void restart(data_t *d, char_t *c, const char *map)
 {
-    (c->state == 0) ? char_loop_moove(d, c, &c->w) : 0;
-    (c->state == 1) ? char_loop_moove(d, c, &c->s) : 0;
-    (c->state == 2) ? char_one_moove(d, c, &c->sl) : 0;
-    (c->state == 3) ? char_jumping_start(d, c, &c->js) : 0;
-    (c->state == 4) ? char_jumping(d, c, &c->jl) : 0;
-    (c->state == 5) ? char_falling(d, c, &c->f) : 0;
-    (c->state == 6) ? char_sla_ascending1(d, c, &c->sla) : 0;
-    (c->state == 7) ? char_sla_ascending2(d, c, &c->sla) : 0;
-    (c->state == 8) ? char_sla_descending(d, c, &c->sla) : 0;
+    fill_map(&d->m, map);
+    fill_char(c, d);
+    d->score = 0;
+    d->state = 0;
 }
 
-void map_loop(data_t *d, map_t *m, char_t *c)
+void resume(data_t *d, char_t *c)
 {
-    m->time = sfClock_getElapsedTime(m->clock);
-    m->seconds = m->time.microseconds / 1000000.0;
-    if (m->seconds > 0.01) {
-        sfClock_restart(m->clock);
-    }  
+    fill_char(c, d);
+    d->state = 0;
+    d->score--;
 }

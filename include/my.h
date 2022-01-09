@@ -100,7 +100,7 @@ char *print_hexa_2(char *res, int v, int count);
 
 void my_put_uint(unsigned int i, unsigned int temp, int len, int count);
 
-void print_tab(char **tab, int length, int width);
+void print_tab(char **tab);
 
 char *int_to_str_fix(char *str, int i);
 

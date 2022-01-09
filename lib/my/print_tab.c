@@ -8,10 +8,13 @@
 #include "../../include/my.h"
 #include <unistd.h>
 
-void print_tab(char **tab, int length, int width)
+void print_tab(char **tab)
 {
-    for (int i = 0; i < length; i++) {
-        write(1, tab[i], width);
+    for (int i = 0; i < 17; i++) {
+        for (int j = 0; tab[i][j]; j++)
+            my_putchar(tab[i][j]);
+        my_printf("$");
         my_putchar('\n');
     }
+    my_putchar('\n');
 }

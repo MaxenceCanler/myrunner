@@ -29,37 +29,34 @@ void fill_general(data_t *d)
     d->name = "My_Runner";
     d->vmode.width = 1920;
     d->vmode.height = 1080;
+    d->vmode.bitsPerPixel = 32;
     d->window = sfRenderWindow_create(d->vmode, d->name, sfDefaultStyle, 0);
     d->score = 0;
     d->music = sfMusic_createFromFile("asset/music.ogg");
-}
-
-void fill_map(map_t *m, const char *map)
-{
-    m->tab = read_file(map);
-    m->position_x = 2;
-    m->position_y = 2;
-    m->clock = sfClock_create();
-    m->len = 17;
-    m->width = calc_width(m->tab);
-    m->elements = find_element(m);
-    //m->location = fill_location(m);
-}
-
-int calc_width(char **tab)
-{
-    int i = 0;
-
-    for (i = 0; tab[0][i] != '\n'; i++);
-    return i;
+    d->victory = sfMusic_createFromFile("asset/victory.ogg");
+    d->text_score = sfText_create();
+    d->font_score = sfFont_createFromFile("asset/f/score.ttf");
+    d->position_score.x = 865;
+    d->position_score.y = 200;
+    sfText_setFont(d->text_score, d->font_score);
+    sfText_setCharacterSize(d->text_score, 150);
+    sfText_setPosition(d->text_score, d->position_score);
+    d->sneak = 0;
 }
 
 void fill_data(data_t *d, background_c *b, char_t *c, const char *map)
 {
-    fill_char(c);
+    fill_char(c, d);
     fill_general(d);
     fill_background(&b->b1, "asset/b/1.png", 4);
-    fill_background(&b->b2, "asset/b/2a.png", 2);
-    fill_background(&b->b3, "asset/b/3a.png", 1);
+    fill_background(&b->b2, "asset/b/2.png", 2);
+    fill_background(&b->b3, "asset/b/3.png", 1);
+    fill_menu(&d->me);
     fill_map(&d->m, map);
+    c->position.x = 128;
+    c->position.y = 760;
+    c->state = 0;
+    c->position2 = 0;
+    c->jump = 0;
+    c->fall = 0;
 }
