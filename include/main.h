@@ -104,7 +104,7 @@ element_t *fill_element(map_t *m);
 
 void fill_map_textures(element_t *e, map_t *m);
 
-void fill_map_textures_1(element_t *e, int i);
+void fill_map_textures_1(element_t *e, map_t *m, int i);
 
 void fill_map_textures_0(element_t *e, int i);
 
@@ -171,5 +171,9 @@ void resume(data_t *d, char_t *c);
 void map_option(void);
 
 void detect_obstacles(data_t *d, char_t *c);
+
+int algo_text1(map_t *m, int i, element_t *e);
+
+int algo_text16(char **t, int x, int y, int value);
 
 #endif

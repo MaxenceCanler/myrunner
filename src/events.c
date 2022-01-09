@@ -26,12 +26,14 @@ void analyse_events(sfEvent e, data_t *d, char_t *c, int state)
 void analyse_close(sfEvent e, data_t *d)
 {
     if (e.type == sfEvtClosed) {
-        sfRenderWindow_close(d->window);
         sfMusic_destroy(d->music);
+        sfMusic_destroy(d->victory);
+        sfRenderWindow_close(d->window);
     }
     if (e.type == sfEvtKeyPressed && e.key.code == sfKeyF4) {
-        sfRenderWindow_close(d->window);
         sfMusic_destroy(d->music);
+        sfMusic_destroy(d->victory);
+        sfRenderWindow_close(d->window);
     }
 }
 

@@ -40,7 +40,8 @@ void help_option(void)
     my_printf("USER INTERACTIONS\n");
     my_printf("    SPACE_KEY  jump.\n");
     my_printf("    LSHIFT_KEY slide.\n");
-    my_printf("    ESCAPE_KRY display pause menu.\n");
+    my_printf("    ESCAPE_KEY display pause menu.\n");
+    my_printf("    F4_KEY shutdown my_runner.\n");
     my_printf("    LEFT_CLICK attack.\n\n\n");
     my_printf("INFO\n");
     my_printf("    In case of Victory or GameOver\n");
