@@ -43,7 +43,7 @@ int detect_arrow1(sfMouseButtonEvent e, data_t *d)
 
 int detect_arrow2(sfMouseButtonEvent e, data_t *d)
 {
-    if (e.x >= 1150 && e.x <= (1150 + 116) && e.y >= 800 && e.y <= (800 + 112)) {
+    if (e.x >= 1150 && e.x <= (1150 + 116) && e.y >= 800 && e.y <= (912)) {
         d->me.s++;
         if (d->me.s >= 4)
             d->me.s = 1;

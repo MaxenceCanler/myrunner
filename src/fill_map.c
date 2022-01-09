@@ -60,3 +60,12 @@ int find_element(map_t *m)
     }
     return n;
 }
+
+void fix_map_loop(data_t *d)
+{
+    d->state = 1;
+    d->me.state = 3;
+    sfMusic_play(d->victory);
+    d->me.sound2 = 0;
+    sfMusic_setVolume(d->music, 0.0);
+}

@@ -176,4 +176,6 @@ int algo_text1(map_t *m, int i, element_t *e);
 
 int algo_text16(char **t, int x, int y, int value);
 
+void fix_map_loop(data_t *d);
+
 #endif

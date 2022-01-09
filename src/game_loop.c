@@ -65,11 +65,7 @@ void map_loop(data_t *d, map_t *m, char_t *c)
         sfClock_restart(m->clock);
     }
     if (detect_hitbox(d, 0) == 1) {
-        d->state = 1;
-        d->me.state = 3;
-        sfMusic_play(d->victory);
-        d->me.sound2 = 0;
-        sfMusic_setVolume(d->music, 0.0);
+        fix_map_loop(d);
     }
     detect_obstacles(d, c);
 }
